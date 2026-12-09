@@ -1,13 +1,11 @@
-import React from 'react';
-
 export default function Experiances() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       {/* Page Header */}
-      <div className="pt-28 pb-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+      <div className="py-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4">
-            My Experiances
+            My Experiences
           </h1>
         </div>
       </div>
@@ -87,7 +85,7 @@ export default function Experiances() {
             <div className="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-xl group">
               <img 
                 src="/images/python.jpg" 
-                alt="Portfolio"
+                alt="Python"
                 className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="p-8">

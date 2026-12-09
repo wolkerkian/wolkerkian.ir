@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const persianContent = {
   title: "سه آسیب‌پذیری در سامانه تغذیه یک دانشگاه",
@@ -20,20 +21,24 @@ export default function ThreeVulnerabilitiesInUniversity() {
     <div 
       className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100"
       dir={isRtl ? "rtl" : "ltr"}
+      lang={language}
     >
       {/* Hero */}
-      <section className="pt-28 pb-16 border-b border-gray-200 dark:border-gray-800">
+      <section className="pt-10 pb-12 border-b border-gray-200 dark:border-gray-800">
         
         <div className={`max-w-4xl mx-auto px-6 ${isRtl ? 'text-right' : 'text-left'}`}>
-                  {/* Language Switcher - at top of main */}
-        <div className={`flex ${isRtl ? 'justify-end' : 'justify-start'} mb-8`}>
-          <button
-            onClick={() => setLanguage(language === 'fa' ? 'en' : 'fa')}
-            className="px-5 py-2.5 rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors text-sm font-medium flex items-center gap-2 border border-gray-300 dark:border-gray-700"
-          >
-            <span>{language === 'fa' ? '🇬🇧 English' : '🇮🇷 فارسی'}</span>
-          </button>
-        </div>
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <Link to="/write-up" className="text-blue-700 underline dark:text-blue-300">
+              {isRtl ? 'بازگشت به نوشته‌ها' : 'Back to writeups'}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setLanguage(isRtl ? 'en' : 'fa')}
+              className="rounded-full border border-gray-300 bg-gray-100 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+            >
+              <span lang={isRtl ? 'en' : 'fa'}>{isRtl ? 'English' : 'فارسی'}</span>
+            </button>
+          </div>
           <p className="text-blue-500 font-semibold mb-3">
             Web Security • 2026
           </p>
@@ -51,7 +56,7 @@ export default function ThreeVulnerabilitiesInUniversity() {
 
 
 
-        <article className="prose prose-lg dark:prose-invert max-w-none">
+        <article className="break-words text-base leading-relaxed md:text-lg [&>h2]:mb-3 [&>h2]:mt-8 [&>h2]:text-2xl [&>h2]:font-bold [&>h2:first-child]:mt-0 [&>p+p]:mt-4">
           {/* شروع ماجرا / How It Started */}
           <h2><b>{isRtl ? "شروع ماجرا" : "How It Started"}</b></h2>
           <p>

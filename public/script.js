@@ -11,7 +11,8 @@ const EMAILJS_TEMPLATE_ID = "template_z32ja2c";
    INITIALIZE EMAILJS
 ========================================= */
 
-emailjs.init({
+const emailService = window.emailjs;
+emailService?.init({
   publicKey: EMAILJS_PUBLIC_KEY
 });
 
@@ -36,6 +37,11 @@ function showScene(index) {
   scenes.forEach((scene, i) => {
     scene.classList.toggle("active", i === index);
   });
+  const scene = scenes[index];
+  scene.scrollTop = 0;
+  const heading = scene.querySelector("h1, h2");
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
 }
 
 
@@ -45,17 +51,9 @@ function showScene(index) {
 
 function transitionTo(index) {
 
-  if (index < 0 || index >= scenes.length) {
+  if (index < 0 || index >= scenes.length || prism.classList.contains("active")) {
     return;
   }
-
-  prism.classList.remove("active");
-
-  /*
-    Force browser reflow so the animation
-    can restart every time.
-  */
-  void prism.offsetWidth;
 
   prism.classList.add("active");
 
@@ -98,22 +96,21 @@ document.querySelectorAll("[data-next]").forEach(button => {
 let selectedTime = null;
 
 const timeButtons = document.querySelectorAll(".time-option");
+const errorMessage = document.getElementById("time-error");
 
 timeButtons.forEach(button => {
+  button.setAttribute("aria-pressed", "false");
 
   button.addEventListener("click", () => {
 
     timeButtons.forEach(btn => {
-      btn.classList.remove("selected");
+      const selected = btn === button;
+      btn.classList.toggle("selected", selected);
+      btn.setAttribute("aria-pressed", String(selected));
     });
 
-    button.classList.add("selected");
-
     selectedTime = button.dataset.time;
-
-    document
-      .getElementById("time-error")
-      .classList.remove("show");
+    errorMessage.classList.remove("show");
 
   });
 
@@ -134,27 +131,31 @@ submitButton.addEventListener("click", async () => {
       .value
       .trim();
 
-  const error =
-    document.getElementById("time-error");
-
-
   /*
     Require a time.
   */
 
   if (!selectedTime) {
 
-    error.classList.add("show");
+    errorMessage.textContent = "Choose a time first.";
+    errorMessage.classList.add("show");
 
     return;
   }
 
+  if (!emailService) {
+    errorMessage.textContent = "The email service could not load. Reload the page and try again.";
+    errorMessage.classList.add("show");
+    return;
+  }
 
   /*
     Disable button while sending.
   */
 
   submitButton.disabled = true;
+  timeButtons.forEach(button => { button.disabled = true; });
+  errorMessage.classList.remove("show");
 
   submitButton.textContent = "SENDING...";
 
@@ -178,7 +179,7 @@ submitButton.addEventListener("click", async () => {
 
   try {
 
-    await emailjs.send(
+    await emailService.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
       templateParams
@@ -191,7 +192,7 @@ submitButton.addEventListener("click", async () => {
 
     document.getElementById(
       "final-time"
-    ).textContent = selectedTime;
+    ).textContent = templateParams.time;
 
 
     /*
@@ -209,13 +210,13 @@ submitButton.addEventListener("click", async () => {
     );
 
     submitButton.disabled = false;
+    timeButtons.forEach(button => { button.disabled = false; });
 
     submitButton.textContent =
       "ARE YOU IN, DEAR STAR? →";
 
-    alert(
-      "Something went wrong sending the plan. Please try again."
-    );
+    errorMessage.textContent = "Something went wrong sending the plan. Please try again.";
+    errorMessage.classList.add("show");
 
   }
 

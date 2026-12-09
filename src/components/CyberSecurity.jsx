@@ -1,10 +1,11 @@
-import React from 'react';
+import seminarSlides from '../documents/seminar.pdf?url';
+import seminar2Slides from '../documents/seminar2.pdf?url';
 
 export default function CyberSecurity() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       {/* Page Header */}
-      <div className="pt-28 pb-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+      <div className="py-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4">
             Cyber Security
@@ -38,7 +39,7 @@ export default function CyberSecurity() {
           
           <div className="space-y-2">
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
-              <h3 className="text-2xl font-semibold mb-2 text-blue-300">Web App Security</h3>
+              <h3 className="text-2xl font-semibold mb-2 text-blue-700 dark:text-blue-300">Web App Security</h3>
               <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">OWASP Zero & Hunt by Voorivex • Yashar Shahinzadeh</p>
             </div>
 
@@ -54,12 +55,12 @@ export default function CyberSecurity() {
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
               <h3 className="text-2xl font-semibold mb-2">HTML, CSS, JavaScript</h3>
-              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study ,online resources & hand-on practice</p>
+              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study, online resources, and hands-on practice</p>
             </div>
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
               <h3 className="text-2xl font-semibold mb-2">Burp Suite</h3>
-              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study ,online resources & hand-on practice</p>
+              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study, online resources, and hands-on practice</p>
             </div>
           </div>
         </section>
@@ -83,10 +84,10 @@ export default function CyberSecurity() {
               <p className="text-2xl font-medium leading-relaxed">
                 Organizer of cybersecurity seminar series
               </p>
-              <p className="mt-4 text-gray-600 dark:text-gray-400">
-                <a href="src/documents/seminar.pdf">Hackers & Hunters I at Arak University (Slides PDF)</a><br className="mb-2 block" />
-                <a href="src/documents/seminar2.pdf">Hackers & Hunters II at Arak University (Slides PDF)</a>
-              </p>
+              <ul className="mt-4 space-y-2 text-blue-700 dark:text-blue-300">
+                <li><a href={seminarSlides} className="underline">Hackers & Hunters I at Arak University (Slides PDF)</a></li>
+                <li><a href={seminar2Slides} className="underline">Hackers & Hunters II at Arak University (Slides PDF)</a></li>
+              </ul>
             </div>
           </div>
         </section>
@@ -138,7 +139,7 @@ export default function CyberSecurity() {
             <div className="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-xl group">
               <a href="https://www.linkedin.com/posts/kian-darafshdar_bugbounty-ugcPost-7359528983673114626-NWa-" target="_blank">
               <img 
-                src="/images/Desolator.jpg" 
+                src="/images/desolator.jpg"
                 alt="Desolator"
                 className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
               />

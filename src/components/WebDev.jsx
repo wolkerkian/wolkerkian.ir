@@ -1,10 +1,10 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function WebDev() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100">
       {/* Page Header */}
-      <div className="pt-28 pb-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
+      <div className="py-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4">
             Web Development
@@ -38,13 +38,13 @@ export default function WebDev() {
           
           <div className="space-y-2">
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
-              <h3 className="text-2xl font-semibold mb-2 text-blue-300">HTML, CSS, JS</h3>
-              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study ,online resources (FrontendMasters) & hand-on practice</p>
+              <h3 className="text-2xl font-semibold mb-2 text-blue-700 dark:text-blue-300">HTML, CSS, JS</h3>
+              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study, Frontend Masters, and hands-on practice</p>
             </div>
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
               <h3 className="text-2xl font-semibold mb-2">React</h3>
-              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study & hand-on practice</p>
+              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study and hands-on practice</p>
             </div>
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
@@ -54,7 +54,7 @@ export default function WebDev() {
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
               <h3 className="text-2xl font-semibold mb-2">MYSQL database</h3>
-              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study ,university & hand-on practice</p>
+              <p className="text-gray-600 md:text-base text-sm dark:text-gray-400">Self-study, university, and hands-on practice</p>
             </div>
 
             <div className="bg-white dark:bg-gray-900 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-gray-800">
@@ -66,40 +66,42 @@ export default function WebDev() {
 
 
         <section>
-          <h2 className="text-4xl font-bold mb-12 text-center">web pages I Created</h2>
+          <h2 className="text-4xl font-bold mb-12 text-center">Web Projects</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
 
             <div className="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-xl group">
-              <a href="https://drhamedipharma.com" target="_blank">
-                <video
+              <video
                 src="/videos/drhamedipharma.mp4"
-                autoPlay
-                loop
+                aria-label="Dr. Hamedi Pharma website demo"
+                controls
                 muted
                 playsInline
-                className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
-                >
-                </video>
+                preload="metadata"
+                className="h-56 w-full bg-black object-contain"
+              />
               <div className="p-8">
-                <h3 className="text-2xl font-bold mb-3">drhamedipharma.com</h3>
+                <h3 className="mb-3 break-words text-2xl font-bold">
+                  <a href="https://drhamedipharma.com" target="_blank" rel="noopener noreferrer" className="underline">
+                    drhamedipharma.com
+                  </a>
+                </h3>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                  i was <b className="text-blue-600">project manager</b> of this web shop! 
+                  I was the <b className="text-blue-600">project manager</b> for this online shop.
                 </p>
               </div>
-              </a>
             </div>
 
             <div className="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-xl group">
-                <video
+              <video
                 src="/videos/arman_collection.mp4"
-                autoPlay
-                loop
+                aria-label="Arman Collection website demo"
+                controls
                 muted
                 playsInline
-                className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
-                >
-                </video>
+                preload="metadata"
+                className="h-56 w-full bg-black object-contain"
+              />
               <div className="p-8">
                 <h3 className="text-2xl font-bold mb-3">Arman Collection</h3>
                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -110,7 +112,7 @@ export default function WebDev() {
               </div>
             </div>
               <div className="bg-white dark:bg-gray-900 rounded-3xl overflow-hidden shadow-xl group">
-              <a href="https://wolkerkian.ir" target="_blank">
+              <Link to="/">
               <img 
                 src="/images/portfolio.jpg" 
                 alt="Portfolio"
@@ -122,7 +124,7 @@ export default function WebDev() {
                   <b className="text-blue-600">React + Tailwind CSS</b><br className="mb-2 block" />
                 </p>
               </div>
-              </a>
+              </Link>
             </div>
 
           </div>
