@@ -5,7 +5,7 @@ export const writeups = [
   {
     path: '/write-up/zero-click-account-takeover',
     title: 'Zero-Click Account Takeover Through Profile Update Parameter Tampering',
-    summary: 'How a profile update revealed a missing account ownership check on an insurance platform.',
+    summary: 'How a profile update revealed a missing account ownership check on an Private platform.',
     date: '2026-11',
     dateLabel: 'November 2026',
     Component: ZeroClickAccountTakeover,

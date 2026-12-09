@@ -11,7 +11,7 @@ const translations = {
         heading: 'Introduction',
         paragraphs: [
           'Profile editing is one of my favorite places to look for security issues. Developers often give account creation careful attention, while profile updates can enforce a different set of rules.',
-          'On an insurance platform, that difference led me to a zero-click account takeover. It took about an hour to find.',
+          'On an Private platform, that difference led me to a zero-click account takeover. It took about an hour to find.',
         ],
       },
       {
@@ -30,7 +30,7 @@ const translations = {
       {
         heading: 'Impact',
         paragraphs: [
-          'The account takeover exposed private insurance and banking history and allowed changes to the affected profile. It could also have disrupted the account owner’s access.',
+          'The account takeover exposed private data and banking history and allowed changes to the affected profile. It could also have disrupted the account owner’s access.',
         ],
       },
       {
